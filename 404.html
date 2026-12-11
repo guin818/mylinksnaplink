@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>404 Not Found</title>
+</head>
+<body>
+<script>
+const API = "https://mylink.gim135587.workers.dev"; // Cloudflare Worker 주소
+
+function notFound() {
+  document.body.innerHTML = "<h1>404 Not Found</h1><p>The requested URL was not found on this server.</p>";
+}
+
+(async () => {
+  const code = decodeURIComponent(location.pathname.replace(/^\/+|\/+$/g, ""));
+  if (!code) return notFound();
+  try {
+    const res = await fetch(API + "/get?code=" + encodeURIComponent(code));
+    const data = await res.json();
+    if (res.ok && data.url) location.replace(data.url);
+    else notFound();
+  } catch (e) {
+    notFound();
+  }
+})();
+</script>
+</body>
+</html>
